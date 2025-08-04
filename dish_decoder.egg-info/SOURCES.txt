@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+dish_decoder/__init__.py
+dish_decoder/asgi.py
+dish_decoder/settings.py
+dish_decoder/urls.py
+dish_decoder/wsgi.py
+dish_decoder.egg-info/PKG-INFO
+dish_decoder.egg-info/SOURCES.txt
+dish_decoder.egg-info/dependency_links.txt
+dish_decoder.egg-info/requires.txt
+dish_decoder.egg-info/top_level.txt

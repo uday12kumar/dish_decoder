@@ -1,0 +1,26 @@
+Metadata-Version: 2.4
+Name: dish-decoder
+Version: 0.1.0
+Summary: Add your description here
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: django>=5.2.4
+Requires-Dist: djangorestframework>=3.16.0
+Requires-Dist: openai>=1.98.0
+Requires-Dist: openai-agents>=0.2.4
+Requires-Dist: psycopg2-binary>=2.9.10
+Requires-Dist: python-dotenv>=1.1.1
+Requires-Dist: gunicorn>=23.0.0
+
+export REGISTRY_NAME="dishdecoderacr"
+export IMAGE_NAME="dish-decoder"
+export IMAGE_TAG="latest"
+export WEBSITE_HOSTNAME="dish-decoder.azurewebsites.net"
+export POSTGRES_DB="dish_decoder"
+export POSTGRES_USER="uguntu"
+export POSTGRES_PASSWORD="$(openssl rand -base64 32)"
+export POSTGRES_HOST="dish-decoder-db.postgres.database.azure.com"
+export DJANGO_SUPERUSER_USERNAME="admin"
+export DJANGO_SUPERUSER_EMAIL="admin@example.com"
+export DJANGO_SUPERUSER_PASSWORD="$(openssl rand -base64 32)"
+export DJANGO_SECRET_KEY="$(openssl rand -base64 32)"

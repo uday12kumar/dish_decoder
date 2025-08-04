@@ -24,13 +24,20 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-i+eqs9-q3sa5zx8tz4!l63=lr_^iicz!t61)@*2rse4j))@%6v'
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-i+eqs9-q3sa5zx8tz4!l63=lr_^iicz!t61)@*2rse4j))@%6v')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', '*').split(',')
 AUTH_USER_MODEL = "food_agent.CustomUser"  # Replace 'yourapp' with your Django app's name
+
+# CSRF trusted origins for Azure deployment
+CSRF_TRUSTED_ORIGINS = [
+    'https://dish-decoder.azurewebsites.net',
+    'http://localhost:8000',
+    'http://127.0.0.1:8000',
+]
 
 
 
@@ -44,6 +51,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'food_agent',
 ]
 
 MIDDLEWARE = [
